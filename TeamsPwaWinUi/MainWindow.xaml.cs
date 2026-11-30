@@ -1,5 +1,6 @@
 using Microsoft.UI;
 using Microsoft.UI.Windowing;
+using Microsoft.Extensions.Configuration;
 using Microsoft.UI.Xaml;
 using Microsoft.Web.WebView2.Core;
 using System;
@@ -7,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using System.Web;
 using WinRT.Interop;
 
 // To learn more about WinUI, the WinUI project structure,
@@ -51,7 +53,26 @@ namespace TeamsPwaWinUi
                     url,
                     CoreWebView2PermissionState.Allow).AsTask())));
             cw2.FaviconChanged += CoreWebView2_FaviconChanged;
-            cw2.Navigate(TeamsUrl);
+            cw2.Navigate(GetTeamsUrl());
+        }
+
+        private static string GetTeamsUrl()
+        {
+            var configuration = new ConfigurationBuilder()
+                .SetBasePath(AppContext.BaseDirectory)
+                .AddJsonFile("tenant.config.json", optional: true, reloadOnChange: false)
+                .Build();
+            var tenantId = configuration["tenantId"];
+            if (string.IsNullOrWhiteSpace(tenantId))
+            {
+                return TeamsUrl;
+            }
+
+            var teamsUri = new UriBuilder(TeamsUrl);
+            var query = HttpUtility.ParseQueryString(teamsUri.Query);
+            query["tenantId"] = tenantId;
+            teamsUri.Query = query.ToString();
+            return teamsUri.Uri.AbsoluteUri;
         }
 
         private async void CoreWebView2_FaviconChanged(CoreWebView2 sender, object args)

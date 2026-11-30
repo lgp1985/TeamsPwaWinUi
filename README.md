@@ -19,8 +19,21 @@ The app still depends on network connectivity, Teams availability, and your orga
 - Enables WebView2 Windows single sign-on before browser initialization using `AllowSingleSignOnUsingOSPrimaryAccount`. Microsoft controls which Windows-connected accounts appear in its web sign-in flow; sign-in may still be required.
 - Pre-allows WebView2 notifications, window management, microphone, and camera permissions for the Teams and Outlook web origins.
 - Updates the window icon when the hosted page's favicon changes.
+- Optionally adds a configured tenant ID to the Teams startup URL.
 
 Outlook is included in the permission setup, but Teams is the startup page. There is no separate Outlook view or app-switching UI.
+
+### Optional tenant ID
+
+To open Teams with a specific tenant, set `tenantId` in `tenant.config.json` next to the app executable:
+
+```json
+{
+  "tenantId": "your-tenant-id"
+}
+```
+
+If the file is absent or `tenantId` is blank, the app opens the default Teams URL. The configuration is read at startup.
 
 ### Windows-connected accounts
 
