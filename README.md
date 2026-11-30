@@ -101,6 +101,18 @@ Before running:
 2. For updates to an existing installation, retain the package identity/publisher and use the same trusted signing identity. Target machines must trust the signing certificate. CI exports only its public certificate into the ZIP; importing it on a target machine is a separate, deliberate trust decision.
 3. Increment the four-part package version in [Package.appxmanifest](TeamsPwaWinUi/Package.appxmanifest), commit the changes, and push a matching tag, for example `v1.0.4.5` for version `1.0.4.5`. A mismatched tag fails the build. Automatic package revision changes are disabled in CI.
 
+To run a package build without publishing a release, open **Actions**, select **Package and release**, choose **Run workflow**, and run it from the desired branch. Download the generated ZIP from the completed workflow's **Artifacts** section; manual runs do not create a GitHub Release.
+
+To publish a release after committing a version change, push a matching `v*` tag:
+
+```powershell
+git push origin main
+git tag v1.0.4.6
+git push origin v1.0.4.6
+```
+
+The tag starts the signed package build and publishes the ZIP to a GitHub Release after the build succeeds. Replace `v1.0.4.6` with the version in `Package.appxmanifest`.
+
 The ZIP contains the generated package directory, including the MSIX, public certificate, and generated dependency/install files. Extract it before running the generated installer or using `Add-AppxPackage`; install required dependencies as well. The ZIP is not a portable executable. Signing uses the supplied certificate without a timestamp service, so renew/re-sign packages as needed before certificate expiry.
 
 Only the publishing job has `contents: write` permission; it uses the built-in `GITHUB_TOKEN`, so no personal access token is required. Repository/organization policies must permit release creation. Release creation fails if the tag already has a release rather than silently replacing published assets.
