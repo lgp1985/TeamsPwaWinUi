@@ -24,10 +24,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="tenant.config.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 

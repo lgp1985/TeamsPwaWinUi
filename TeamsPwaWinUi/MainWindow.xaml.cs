@@ -10,6 +10,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 using WinRT.Interop;
+using Windows.Storage;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -59,7 +60,7 @@ namespace TeamsPwaWinUi
         private static string GetTeamsUrl()
         {
             var configuration = new ConfigurationBuilder()
-                .SetBasePath(AppContext.BaseDirectory)
+                .SetBasePath(ApplicationData.Current.RoamingFolder.Path)
                 .AddJsonFile("tenant.config.json", optional: true, reloadOnChange: false)
                 .Build();
             var tenantId = configuration["tenantId"];

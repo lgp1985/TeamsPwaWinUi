@@ -25,7 +25,9 @@ Outlook is included in the permission setup, but Teams is the startup page. Ther
 
 ### Optional tenant ID
 
-To open Teams with a specific tenant, set `tenantId` in `tenant.config.json` next to the app executable:
+To open Teams with a specific tenant, create or edit `tenant.config.json` in the app's per-user roaming data folder:
+
+`%LOCALAPPDATA%\Packages\<package-family-name>\RoamingState\tenant.config.json`
 
 ```json
 {
@@ -33,7 +35,7 @@ To open Teams with a specific tenant, set `tenantId` in `tenant.config.json` nex
 }
 ```
 
-If the file is absent or `tenantId` is blank, the app opens the default Teams URL. The configuration is read at startup.
+The exact package-family folder name is determined by the installed package. The folder is writable by the user and is not replaced when the app is updated. If the file is absent or `tenantId` is blank, the app opens the default Teams URL. The configuration is read at startup.
 
 ### Windows-connected accounts
 
